@@ -15,7 +15,7 @@ public class HarvestCalculator {
                 output = 11.9;
                 break;
             case "pepper":
-                output = 33.3;
+                output = 35.0;
                 break;
             case "cucumber":
                 output = 17.2;
