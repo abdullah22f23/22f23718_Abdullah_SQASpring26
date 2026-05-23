@@ -1,6 +1,10 @@
 import java.util.Scanner;
 
 public class HarvestCalculator {
+
+    private static final double EXCELLENT_SOIL_MULTIPLIER = 1.0;
+    private static final double SUB_OPTIMAL_SOIL_MULTIPLIER = 0.5;
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         
@@ -32,20 +36,19 @@ public class HarvestCalculator {
         System.out.print("Is the soil health good? (true/false): ");
         boolean check = input.nextBoolean();
 
-        if (area > 0 && check) {
-            double finalresult = area * output;
-            System.out.println("\n--- Analysis Result ---");
+        if (area <= 0) {
+            throw new IllegalArgumentException("Error: Invalid area entered.");
+        }
+
+        double soilFactor = check ? EXCELLENT_SOIL_MULTIPLIER : SUB_OPTIMAL_SOIL_MULTIPLIER;
+        double finalresult = area * output * soilFactor;
+
+        System.out.println("\n--- Analysis Result ---");
+        if (check) {
             System.out.println("Status: Optimal Conditions");
-            System.out.println("Estimated Total Harvest: " + finalresult + " kg");
-        } 
-        else if (area > 0 && !check) {
-            double finalresult = (area * output) * 0.5;
-            System.out.println("\n--- Analysis Result ---");
+        } else {
             System.out.println("Status: Sub-optimal (Soil needs treatment)");
-            System.out.println("Estimated Total Harvest: " + finalresult + " kg");
         }
-        else {
-            System.out.println("Error: Invalid area entered.");
-        }
+        System.out.println("Estimated Total Harvest: " + finalresult + " kg");
     }
 }
